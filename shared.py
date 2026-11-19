@@ -32,3 +32,13 @@ if __name__ == "__main__":
     X_train, X_test, y_train, y_test = load_split()
     print("Train:", X_train.shape, "Test:", X_test.shape)
     print(X_train.head())
+
+    print()
+
+    Xg_train, Xg_test, yg_train, yg_test = load_split(with_genre=True)
+    print("With genre:", Xg_train.shape)
+
+    prep = make_preprocessor()
+    print("Scaled:", prep.fit_transform(X_train).shape)
+
+    print("Folds:", make_cv().get_n_splits())
