@@ -16,6 +16,12 @@ def clean_data():
 
     #Remove songs with popularity = 0
     df = df[df.popularity > 0]
+    assert df.isna().sum().sum() == 0, "missing values remain"
+    assert df.track_id.duplicated().sum() == 0, "duplicate songs remain"
+    assert (df.popularity > 0).all(), "popularity = 0 songs remain"
+    assert "Unnamed: 0" not in df.columns, "index column not dropped"
+    assert (df.tempo > 0).all(), "tempo = 0 songs remain"
+    print("All cleaning checks passed.")
 
     #Save the cleaned dataset (index=False avoids a new "Unnamed: 0" column)
     df.to_csv("data/postclean_dataset.csv", index=False)
