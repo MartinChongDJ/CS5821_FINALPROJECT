@@ -31,3 +31,24 @@ plt.title("Correlation Between Audio Features and Popularity")
 plt.savefig("figures/correlation_heatmap.png", dpi=150, bbox_inches="tight")
 plt.close()
 print(corr["popularity"].sort_values(ascending=False))
+
+# Plot 3 - Average popularity by genre
+genre_pop = df.groupby("track_genre")["popularity"].mean().sort_values()
+top_bottom = pd.concat([genre_pop.head(10), genre_pop.tail(10)])
+plt.figure(figsize=(8, 7))
+plt.barh(top_bottom.index, top_bottom.values)
+plt.xlabel("Average popularity")
+plt.title("10 Least and 10 Most Popular Genres")
+plt.savefig("figures/popularity_by_genre.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+# Plot 4 - Selected audio features vs. popularity
+fig, axes = plt.subplots(2, 2, figsize=(10, 8))
+for ax, col in zip(axes.flat, ["danceability", "energy", "loudness", "acousticness"]):
+    ax.scatter(df[col], df["popularity"], s=2, alpha=0.1)
+    ax.set_xlabel(col)
+    ax.set_ylabel("popularity")
+plt.suptitle("Audio Features vs. Popularity")
+plt.tight_layout()
+plt.savefig("figures/features_vs_popularity.png", dpi=150, bbox_inches="tight")
+plt.close()
