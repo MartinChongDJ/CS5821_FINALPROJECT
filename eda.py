@@ -44,7 +44,10 @@ plt.close()
 
 # Plot 4 - Selected audio features vs. popularity
 fig, axes = plt.subplots(2, 2, figsize=(10, 8))
-for ax, col in zip(axes.flat, ["danceability", "energy", "loudness", "acousticness"]):
+for ax, col in zip(axes.flat, ["instrumentalness",
+                               "speechiness",
+                               "danceability",
+                               "loudness"]):
     ax.scatter(df[col], df["popularity"], s=2, alpha=0.1)
     ax.set_xlabel(col)
     ax.set_ylabel("popularity")
