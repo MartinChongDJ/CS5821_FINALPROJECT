@@ -3,7 +3,7 @@
 **CS 5821: Machine Learning: Final Project**
 Western Michigan University
 
-**Team:** Martin Chong, Seongwoon Ko\
+**Team:** Martin Dun Jiu Chong, Seongwoon Ko\
 **Group:** The Predictors
 
 ---
