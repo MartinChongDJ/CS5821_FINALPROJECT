@@ -9,7 +9,7 @@ def clean_data():
     df = df.dropna()
 
     #Remove invalid readings (time_signature = 0 also removes all tempo = 0 songs)
-    df = df[df.time_signature > 0]
+    df = df[df.time_signature >= 3]
 
     #Remove duplicate songs (the same song is listed under several genres)
     df = df.drop_duplicates(subset="track_id", keep="first")
