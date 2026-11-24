@@ -13,7 +13,7 @@ X_train, X_test, y_train, y_test = load_split()
 
 # Null model - always predict average popularity
 null_rmse = np.sqrt(np.mean((y_test - y_train.mean()) ** 2))
-print("Test RMSE:", round(null_rmse, 3))
+print("Null Model Test RMSE:", round(null_rmse, 3))
 print()
 
 # Linear regression
@@ -28,7 +28,6 @@ linear_pred = linear_pipe.predict(X_test)
 print("Linear CV MSE:", round(cv_mse, 3))
 print("Linear Test RMSE:", round(np.sqrt(np.mean((y_test - linear_pred) ** 2)), 3))
 print("Linear Test R2:", round(linear_pipe.score(X_test, y_test), 3))
-print()
 
 # Residual plot
 plt.figure(figsize=(7, 5))
@@ -55,3 +54,38 @@ print("Ridge CV MSE:", round(-ridge_search.best_score_, 3))
 print("Ridge Test RMSE:", round(np.sqrt(np.mean((y_test - ridge_pred) ** 2)), 3))
 print("Ridge Test R2:", round(ridge_search.best_estimator_.score(X_test, y_test), 3))
 print()
+
+# Lasso regression
+lasso_pipe = Pipeline([
+    ("preprocessor", make_preprocessor()),
+    ("regressor", Lasso(max_iter=5000))
+])
+lasso_search = GridSearchCV(lasso_pipe, {"regressor__alpha": np.logspace(-3, 0, 10)},
+                            cv=make_cv(), scoring="neg_mean_squared_error")
+lasso_search.fit(X_train, y_train)
+lasso_pred = lasso_search.predict(X_test)
+print("Lasso best alpha:", lasso_search.best_params_["regressor__alpha"])
+print("Lasso CV MSE:", round(-lasso_search.best_score_, 3))
+print("Lasso Test RMSE:", round(np.sqrt(np.mean((y_test - lasso_pred) ** 2)), 3))
+print("Lasso Test R2:", round(lasso_search.best_estimator_.score(X_test, y_test), 3))
+
+coefs = pd.Series(lasso_search.best_estimator_.named_steps["regressor"].coef_, index=FEATURES).sort_values()
+print(coefs.round(3))
+print()
+
+plt.figure(figsize=(8, 6))
+plt.barh(coefs.index, coefs.values)
+plt.axvline(0, color="black")
+plt.xlabel("Coefficient")
+plt.title("Lasso Coefficients")
+plt.savefig("figures/lasso_coefficients.png", dpi=150, bbox_inches="tight")
+plt.close()
+
+for alpha in [0.01, 0.1, 0.5, 1, 2]:
+    lasso_model = Pipeline([
+        ("preprocessor", make_preprocessor()),
+        ("regressor", Lasso(alpha=alpha, max_iter=5000))
+    ])
+    lasso_model.fit(X_train, y_train)
+    c = pd.Series(lasso_model.named_steps["regressor"].coef_, index=FEATURES)
+    print(f"alpha={alpha}: kept {(c != 0).sum()} features, dropped {list(c[c == 0].index)}")
