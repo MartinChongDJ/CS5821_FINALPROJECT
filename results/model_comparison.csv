@@ -1,0 +1,8 @@
+Model,Test RMSE,Test R2
+Null Model,18.24,
+Linear Regression,17.519,0.077
+Ridge Regression,17.519,0.077
+Lasso Regression,17.519,0.077
+Decision Tree (Pruned),17.153,0.116
+Random Forest (without genre),16.3,0.201
+Random Forest (with genre),14.545,0.364
