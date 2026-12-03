@@ -13,8 +13,6 @@ def main():
     results_dir.mkdir(exist_ok=True)
     figures_dir.mkdir(exist_ok=True)
 
-    # Person A's reported test scores from linear.py (rounded to 3 decimals).
-    # Update these values if Person A changes the data or reruns the models.
     linear_results = pd.DataFrame([
         ["Null Model", 18.240, float("nan")],
         ["Linear Regression", 17.519, 0.077],
