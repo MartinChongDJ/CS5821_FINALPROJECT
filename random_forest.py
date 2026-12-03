@@ -20,8 +20,7 @@ PARAM_DIST = {
 
 
 def fit_forest(X_train, y_train, with_genre, n_iter=6):
-    # Use Person A's preprocessing inside each CV fold. Dense output is
-    # manageable here and avoids slow sparse tree splitting on genre dummies.
+   
     prep = make_preprocessor(with_genre=with_genre)
     prep.set_params(sparse_threshold=0)
     pipe = Pipeline([
