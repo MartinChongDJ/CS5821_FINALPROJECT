@@ -13,14 +13,8 @@ def main():
     results_dir.mkdir(exist_ok=True)
     figures_dir.mkdir(exist_ok=True)
 
-    linear_results = pd.DataFrame([
-        ["Null Model", 18.240, float("nan")],
-        ["Linear Regression", 17.519, 0.077],
-        ["Ridge Regression", 17.519, 0.077],
-        ["Lasso Regression", 17.519, 0.077],
-    ], columns=["Model", "Test RMSE", "Test R2"])
-
-    columns = ["Model", "Test RMSE", "Test R2"]
+    columns=["Model", "Test RMSE", "Test R2"]
+    linear_results = pd.read_csv(results_dir / "linear.csv")[columns]
     tree_results = pd.read_csv(results_dir / "decision_tree.csv")[columns]
     rf_results = pd.read_csv(results_dir / "random_forest.csv")[columns]
     if len(tree_results) != 1 or len(rf_results) != 2:

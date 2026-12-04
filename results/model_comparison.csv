@@ -1,5 +1,5 @@
 Model,Test RMSE,Test R2
-Null Model,18.24,
+Null Model,18.24,0.0
 Linear Regression,17.519,0.077
 Ridge Regression,17.519,0.077
 Lasso Regression,17.519,0.077
