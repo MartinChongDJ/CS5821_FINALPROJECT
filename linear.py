@@ -70,7 +70,7 @@ print("Lasso Test RMSE:", round(np.sqrt(np.mean((y_test - lasso_pred) ** 2)), 3)
 print("Lasso Test R2:", round(lasso_search.best_estimator_.score(X_test, y_test), 3))
 
 coefs = pd.Series(lasso_search.best_estimator_.named_steps["regressor"].coef_, index=FEATURES).sort_values()
-print(coefs.round(3))
+print(coefs.round(3).to_string())
 print()
 
 plt.figure(figsize=(8, 6))
@@ -89,3 +89,17 @@ for alpha in [0.01, 0.1, 0.5, 1, 2]:
     lasso_model.fit(X_train, y_train)
     c = pd.Series(lasso_model.named_steps["regressor"].coef_, index=FEATURES)
     print(f"alpha={alpha}: kept {(c != 0).sum()} features, dropped {list(c[c == 0].index)}")
+
+# Save results for model comparison
+os.makedirs("results", exist_ok=True)
+pd.DataFrame({
+    "Model": ["Null Model", "Linear Regression", "Ridge Regression", "Lasso Regression"],
+    "Test RMSE": [null_rmse,
+                  np.sqrt(np.mean((y_test - linear_pred) ** 2)),
+                  np.sqrt(np.mean((y_test - ridge_pred) ** 2)),
+                  np.sqrt(np.mean((y_test - lasso_pred) ** 2))],
+    "Test R2": [0.0,
+                linear_pipe.score(X_test, y_test),
+                ridge_search.best_estimator_.score(X_test, y_test),
+                lasso_search.best_estimator_.score(X_test, y_test)],
+}).to_csv("results/linear.csv", index=False)

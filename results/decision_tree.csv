@@ -1,0 +1,2 @@
+Model,Test RMSE,Test R2,CV MSE,ccp_alpha,Unpruned leaves,Pruned leaves,Depth
+Decision Tree (Pruned),17.153295571483568,0.11553747105507084,294.4878918547321,0.2553782709191026,10191,35,10

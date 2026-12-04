@@ -1,0 +1,3 @@
+Model,CV MSE,Test RMSE,Test R2,Best Parameters
+Random Forest (without genre),266.01514901507045,16.29953977267679,0.20138956568460542,"{'regressor__n_estimators': 80, 'regressor__min_samples_leaf': 2, 'regressor__max_features': 0.5, 'regressor__max_depth': 20}"
+Random Forest (with genre),211.3441979054099,14.54465107073069,0.3640969471279244,"{'regressor__n_estimators': 80, 'regressor__min_samples_leaf': 2, 'regressor__max_features': 0.5, 'regressor__max_depth': 20}"
