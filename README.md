@@ -1,9 +1,9 @@
 # Can Audio Features Predict a Song's Popularity?
 
+Western Michigan University\
 **CS 5821: Machine Learning — Final Project**
-Western Michigan University
 
-**Group:** The Predictors
+**Group:** The Predictors\
 **Team:** Martin Dun Jiu Chong, Seongwoon Ko
 
 ---
