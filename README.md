@@ -3,8 +3,10 @@
 Western Michigan University\
 **CS 5821: Machine Learning — Final Project**
 
-**Group:** The Predictors\
 **Team:** Martin Dun Jiu Chong, Seongwoon Ko
+
+> **📄 Final report:** [MartinDunJiu-Chong_Seongwoon-Ko.pdf](report/MartinDunJiu-Chong_Seongwoon-Ko.pdf)
+> This README is a guide to the code and how to run it. The full analysis and discussion are in the report.
 
 ---
 
@@ -41,6 +43,8 @@ CS5821_FINALPROJECT/
 │   ├── preclean_dataset.csv     # raw Kaggle dataset
 │   └── postclean_dataset.csv    # cleaned dataset used by all models
 ├── figures/                     # all plots used in the report and slides
+├── report/                      # final report
+│   └── MartinDunJiu-Chong_Seongwoon-Ko.pdf
 ├── results/                     # model results as CSV files
 ├── data_cleaning.py             # cleans the raw dataset
 ├── shared.py                    # shared train/test split, preprocessing and 5-fold CV
