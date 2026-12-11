@@ -5,8 +5,9 @@ Western Michigan University\
 
 **Team:** Martin Dun Jiu Chong, Seongwoon Ko
 
-> **Final report:** [MartinDunJiu-Chong_Seongwoon-Ko.pdf](report/MartinDunJiu-Chong_Seongwoon-Ko.pdf)
-> This README is a guide to the code and how to run it. The full analysis and discussion are in the report.
+**Final report:** [MartinDunJiu-Chong_Seongwoon-Ko.pdf](report/MartinDunJiu-Chong_Seongwoon-Ko.pdf)\
+This README is a guide to the code and how to run it.\
+The full analysis and discussion are in the report.
 
 ---
 
